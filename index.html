@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TYPE THE CODE</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loadingScreen">
+    <div class="intro-content">
+
+        <div id="introTitle" class="hidden-intro">
+            <div class="intro-image">
+                <img src="tac_logo.png" alt="TYPE THE CODE Logo">
+            </div>
+
+            <h1 class="intro-title">
+                <span class="blue">TYPE</span>
+                <span class="white">THE</span>
+                <span class="green">CODE</span>
+            </h1>
+        </div>
+
+        <div id="introDeveloper" class="hidden-intro">
+            <h2 class="intro-dev">DEVELOPED BY</h2>
+            <h1 class="intro-title">
+                <span class="blue">AL'S</span>
+                <span class="white">GAME</span>
+            </h1>
+        </div>
+
+        <div id="introLoading" class="intro-loading hidden-intro">
+            <div class="intro-image">
+                <img src="tac_logo.png" alt="TYPE THE CODE Logo">
+            </div>
+
+            <h1 class="intro-title">
+                <span class="blue">TYPE</span>
+                <span class="white">THE</span>
+                <span class="green">CODE</span>
+            </h1>
+
+            <p>Loading Game...</p>
+
+            <div class="loading-bar">
+                <div id="loadingProgress"></div>
+            </div>
+
+            <span id="loadingPercent">0%</span>
+            <p id="terminalStatus">&gt; Initializing game...</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- MAIN MENU (PLAY STORE APP LISTING STYLE) -->
+    <section id="menuScreen" class="screen" style="display:none">
+
+        <div class="store-app-hero">
+            <div class="menu-logo">
+                <img id="menuPfpImg" src="tac_logo.png" alt="Game Logo">
+            </div>
+
+            <div class="store-app-details">
+                <h1 class="game-title">
+                    <span class="blue">Type</span>
+                    <span class="white">The</span>
+                    <span class="green">Code</span>
+                </h1>
+                <span class="store-dev-tag">AL'S GAME • Educational &amp; Arcade</span>
+                <p class="store-tagline">Improve your coding speed and accuracy!</p>
+            </div>
+        </div>
+
+        <!-- PLAY STORE METRICS STRIP -->
+        <div class="store-metrics-strip">
+            <div class="metric-pill">
+                <span class="metric-label">ACTIVE MODE</span>
+                <strong id="menuActiveMode">💻 CODE TYPING</strong>
+                <span id="menuModeSub" class="metric-sub">Standard Run</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-pill">
+                <span class="metric-label">PERSONAL BEST</span>
+                <strong id="menuBestScore">0 WPM</strong>
+                <span id="menuTopScoreDetail" class="metric-sub">No play game score yet</span>
+            </div>
+        </div>
+
+        <div class="endless-banner-chip">
+            <span id="menuEndlessScoreDetail" class="endless-score-detail">♾ Endless Best: 0 PTS • 0 WPM</span>
+        </div>
+
+        <!-- PRIMARY PLAY ACTIONS -->
+        <div class="menu-primary-actions">
+            <button class="btn-install-primary" onclick="startGame()">▶ PLAY GAME</button>
+        </div>
+
+        <!-- PLAY STORE NAVIGATION GRID -->
+        <div class="menu-nav-grid">
+            <button class="nav-tile-btn" onclick="showHighScores()">
+                <span class="nav-icon">🏆</span>
+                <span>HIGH SCORES</span>
+            </button>
+            <button class="nav-tile-btn" onclick="showAchievements()">
+                <span class="nav-icon">🎖️</span>
+                <span>ACHIEVEMENTS (<span id="menuAchCount">0/14</span>)</span>
+            </button>
+            <button class="nav-tile-btn" onclick="showShop()">
+                <span class="nav-icon">🛒</span>
+                <span>SHOP</span>
+            </button>
+            <button class="nav-tile-btn" onclick="showSettings()">
+                <span class="nav-icon">⚙️</span>
+                <span>SETTINGS</span>
+            </button>
+            <button class="nav-tile-btn" onclick="showReviews()">
+                <span class="nav-icon">⭐</span>
+                <span>REVIEWS (<span id="menuReviewCount">0</span>)</span>
+            </button>
+            <button class="nav-tile-btn" onclick="showLinks()">
+                <span class="nav-icon">📚</span>
+                <span>LEARN MORE</span>
+            </button>
+        </div>
+
+        <div class="menu-high-scores">
+            <div class="menu-hs-header">
+                <span>🏅 TOP HIGH SCORES</span>
+                <button type="button" class="mini-btn" onclick="showHighScores()">VIEW ALL</button>
+            </div>
+            <div id="menuScoreBoard" class="menu-hs-list">
+                <p class="menu-hs-empty">No scores yet. Play a game to set a record!</p>
+            </div>
+        </div>
+
+        <div class="menu-footer">
+            <p>Developed by <b>AL'S GAME</b></p>
+            <p>© 2026 ALL RIGHTS RESERVED</p>
+        </div>
+
+    </section>
+
+    <!-- PLAYER NAME & TYPING TYPE CHOICE -->
+    <section id="playerNameScreen" class="screen player-name-screen" style="display:none">
+
+        <h2>👤 PLAYER SETUP</h2>
+        <p class="subtitle">Enter your name, pick Code or Normal Sentence typing, and choose your time limit!</p>
+
+        <div class="player-name-layout">
+
+            <div class="player-name-image">
+                <img id="pythoImage" src="pytho.png" alt="Pytho Game Assistant">
+                <h3>HI! I'M PYTHO 👋</h3>
+                <p>
+                    Welcome to Type the Code!
+                    Choose whether you want to type <strong>Code</strong> or <strong>Normal Sentences</strong> before entering the game.
+                </p>
+            </div>
+
+            <div class="player-name-box">
+                <div class="wallet-banner box-coin-badge" title="PY COIN">
+                    <span>🪙</span>
+                    <strong id="nameBoxPyCoin">0</strong>
+                </div>
+
+                <label for="playerNameInput">PLAYER NAME</label>
+                <input
+                    id="playerNameInput"
+                    maxlength="20"
+                    placeholder="Enter your name"
+                    autocomplete="off"
+                >
+                
+                <!-- TYPING TYPE SELECTION -->
+                <div class="typing-type-selection">
+                    <h3>Choose Typing Type</h3>
+
+                    <div class="typing-type-buttons">
+                        <button
+                            type="button"
+                            id="btnTypeCode"
+                            class="mode-choice-btn active"
+                            onclick="selectTypingType('code')"
+                            aria-pressed="true">
+                            💻 Code
+                        </button>
+
+                        <button
+                            type="button"
+                            id="btnTypeSentence"
+                            class="mode-choice-btn"
+                            onclick="selectTypingType('sentence')"
+                            aria-pressed="false">
+                            📝 Normal Sentences
+                        </button>
+                    </div>
+
+                    <input type="hidden" id="typingContentType" value="code">
+                </div>
+
+                <label for="nameDurationSelect">TIME LIMIT</label>
+                <select id="nameDurationSelect">
+                    <option value="30">30 Seconds</option>
+                    <option value="60" selected>60 Seconds</option>
+                    <option value="90">90 Seconds</option>
+                    <option value="120">120 Seconds</option>
+                    <option value="ENDLESS">Practice Mode (∞)</option>
+                </select>
+
+                <button class="btn-install-primary" onclick="confirmPlayerName()" style="margin-top: 18px;">
+                    CONTINUE ▶
+                </button>
+
+                <p class="player-hint">
+                    Completed games are saved to High Scores and reward PY COIN.
+                </p>
+            </div>
+
+        </div>
+
+        <button class="btn-outline" onclick="backToMenu()">BACK TO MENU</button>
+
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen" style="display:none">
+
+        <h2 id="gameHeading">Typing Challenge</h2>
+        <p id="gameSubtitle" class="subtitle">Type the code correctly!</p>
+
+        <p id="activePlayerDisplay" class="result-player"></p>
+
+        <div class="game-header">
+            <span>MODE: <b id="currentModeBadge">NORMAL</b></span>
+            <span>TYPE: <b id="currentTypingTypeBadge">CODE</b></span>
+            <span>LEVEL: <b id="currentDifficulty">EASY</b></span>
+            <span>ROUND: <b id="roundNumber">1</b></span>
+            <span>🪙 PY COIN: <b id="gamePyCoin">0</b></span>
+            <span>BEST: <b id="gameBestScore">0 WPM</b></span>
+        </div>
+
+        <div class="stats">
+            <div class="stat-box">
+                <h3>Elapsed Time</h3>
+                <p id="timeDisplay">00:00</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>WPM</h3>
+                <p id="wpmDisplay">0</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>Accuracy</h3>
+                <p id="accuracyDisplay">100%</p>
+            </div>
+
+            <div class="stat-box" id="errorsStatBox">
+                <h3>Errors</h3>
+                <p id="errorDisplay">0</p>
+            </div>
+
+            <div class="stat-box hearts-box" id="heartsStatBox" style="display:none;">
+                <h3 id="heartsLabel">❤️ Lives</h3>
+                <p id="heartsDisplay">❤️❤️❤️❤️❤️❤️</p>
+            </div>
+
+            <div class="stat-box points-box">
+                <h3>⭐ Points</h3>
+                <p id="pointsDisplay">0</p>
+            </div>
+
+            <div class="stat-box combo-box">
+                <h3>🔥 Combo</h3>
+                <p id="comboDisplay">x0</p>
+            </div>
+        </div>
+
+        <div class="time-limit">
+            <span>TIME LIMIT</span>
+            <strong id="timeLimitDisplay">60 SECONDS</strong>
+        </div>
+
+        <div class="progress-info">
+            <span>Typing Progress</span>
+            <span id="progressText">0%</span>
+        </div>
+
+        <div class="progress-bar">
+            <div id="progressBar"></div>
+        </div>
+
+        <div class="powerups-bar" id="powerupsBar">
+            <span class="powerups-label">⚡ POWER-UPS:</span>
+            <button type="button" class="powerup-btn" id="btnFreeze" onclick="usePowerUp('freeze')">
+                ❄️ Freeze (<span id="invFreeze">0</span>)
+            </button>
+            <button type="button" class="powerup-btn" id="btnHeart" onclick="usePowerUp('heart')">
+                ❤️ +1 Heart (<span id="invHeart">0</span>)
+            </button>
+            <button type="button" class="powerup-btn" id="btnSurge" onclick="usePowerUp('surge')">
+                ⚡ 2x Surge (<span id="invSurge">0</span>)
+            </button>
+            <button type="button" class="powerup-btn" id="btnSlow" onclick="usePowerUp('slow')">
+                🐢 Slow Mo (<span id="invSlow">0</span>)
+            </button>
+            <button type="button" class="powerup-btn" id="btnSkip" onclick="usePowerUp('skip')">
+                ⏭️ Skip Round (<span id="invSkip">0</span>)
+            </button>
+        </div>
+
+        <div id="codeDisplay" class="code"></div>
+
+        <textarea
+            id="typingInput"
+            placeholder="Click START GAME and type here..."
+            spellcheck="false"
+            disabled
+        ></textarea>
+
+        <p id="gameMessage">Ready to practice your typing speed?</p>
+
+        <div class="screen-footer-actions">
+            <button id="beginButton" onclick="beginTyping()">START GAME</button>
+            <button class="btn-outline" onclick="backToMenu()">BACK TO MENU</button>
+        </div>
+
+    </section>
+
+    <!-- HIGH SCORES -->
+    <section id="highScoreScreen" class="screen" style="display:none">
+
+        <h2>🏆 HIGH SCORES</h2>
+        <p class="subtitle">Players ranked by total points</p>
+
+        <div class="score-table">
+            <div class="score-heading">
+                <span>RANK</span>
+                <span>PLAYER</span>
+                <span>LEVEL</span>
+                <span>WPM</span>
+                <span>ACCURACY</span>
+                <span>POINTS</span>
+                <span>TIME LIMIT</span>
+            </div>
+
+            <div id="scoreList"></div>
+        </div>
+
+        <div class="screen-footer-actions">
+            <button class="btn-danger-outline" onclick="clearScores()">CLEAR SCORES</button>
+            <button class="btn-outline" onclick="backToMenu()">BACK TO MENU</button>
+        </div>
+
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievementsScreen" class="screen" style="display:none">
+
+        <h2>🏅 ACHIEVEMENTS</h2>
+        <p class="subtitle">Unlock milestones as you master typing, survive Hardcore Mode, and collect PY Coin!</p>
+
+        <div id="achievementsScreenList" class="achievements-screen-list"></div>
+
+        <button class="btn-outline" onclick="backToMenu()">BACK TO MENU</button>
+
+    </section>
+
+    <!-- SHOP -->
+    <section id="shopScreen" class="screen" style="display:none">
+
+        <h2>🛒 PY COIN SHOP</h2>
+        <p class="subtitle">Buy power-ups, customize your profile, or flex your wealth!</p>
+
+        <div class="wallet-banner shop-wallet">
+            <span>🪙 PY COIN</span>
+            <strong id="shopPyCoin">0</strong>
+        </div>
+
+        <h3 class="shop-section-title">⚡ POWER-UPS</h3>
+        <div class="shop-items">
+            <div class="shop-card">
+                <div class="shop-card-info">
+                    <h3>❄️ Freeze Time (Owned: <span id="shopOwnedFreeze">0</span>)</h3>
+                    <p>Pauses timer &amp; combo decay for 10 seconds during a run.</p>
+                </div>
+                <button type="button" id="buyBtnFreeze" class="shop-buy-btn square-shop-btn" onclick="buyPowerUp('freeze', 30)">
+                    30 🪙
+                </button>
+            </div>
+
+            <div class="shop-card">
+                <div class="shop-card-info">
+                    <h3>❤️ +1 Heart (Owned: <span id="shopOwnedHeart">0</span>)</h3>
+                    <p>Restores +1 ❤️ heart in Endless or Hardcore runs (up to 6 hearts).</p>
+                </div>
+                <button type="button" id="buyBtnHeart" class="shop-buy-btn square-shop-btn" onclick="buyPowerUp('heart', 40)">
+                    40 🪙
+                </button>
+            </div>
+
+            <div class="shop-card">
+                <div class="shop-card-info">
+                    <h3>⚡ 2x Score Surge (Owned: <span id="shopOwnedSurge">0</span>)</h3>
+                    <p>Doubles character typing points for 12 seconds.</p>
+                </div>
+                <button type="button" id="buyBtnSurge" class="shop-buy-btn square-shop-btn" onclick="buyPowerUp('surge', 35)">
+                    35 🪙
+                </button>
+            </div>
+
+            <div class="shop-card">
+                <div class="shop-card-info">
+                    <h3>🐢 Slow Mo (Owned: <span id="shopOwnedSlow">0</span>)</h3>
+                    <p>Slows timer &amp; combo decay to half-speed for 10 seconds.</p>
+                </div>
+                <button type="button" id="buyBtnSlow" class="shop-buy-btn square-shop-btn" onclick="buyPowerUp('slow', 35)">
+                    35 🪙
+                </button>
+            </div>
+
+            <div class="shop-card">
+                <div class="shop-card-info">
+                    <h3>⏭️ Skip Round (Owned: <span id="shopOwnedSkip">0</span>)</h3>
+                    <p>Instantly completes the current prompt and moves on.</p>
+                </div>
+                <button type="button" id="buyBtnSkip" class="shop-buy-btn square-shop-btn" onclick="buyPowerUp('skip', 50)">
+                    50 🪙
+                </button>
+            </div>
+        </div>
+
+        <h3 class="shop-section-title">✨ GOLD NAME</h3>
+        <div id="goldNameShopCard" class="shop-items"></div>
+
+        <h3 class="shop-section-title">👑 PROFILE BORDERS</h3>
+        <div id="borderItemsList" class="shop-items"></div>
+
+        <h3 class="shop-section-title flex-section-title">💎 RICH FLEX VAULT</h3>
+        <div id="flexItemsList" class="shop-items"></div>
+
+        <p id="shopMessage" class="shop-message"></p>
+
+        <button class="btn-outline" onclick="backToMenu()">BACK TO MENU</button>
+
+    </section>
+
+    <!-- PLAY STORE STYLE SETTINGS SCREEN -->
+    <section id="settingsScreen" class="screen" style="display:none">
+
+        <h2>⚙️ SETTINGS</h2>
+        <p class="subtitle">Manage gameplay preferences, editor display &amp; audio</p>
+
+        <div class="settings-sections">
+
+            <!-- CATEGORY 1: GAMEPLAY -->
+            <div class="settings-group">
+                <div class="settings-group-header">🎮 GAMEPLAY PREFERENCES</div>
+
+                <div class="setting-row-card">
+                    <div class="setting-row-info">
+                        <label for="difficultySelect">Difficulty Tier</label>
+                        <span>Adjusts sentence or code length and complexity</span>
+                    </div>
+                    <select id="difficultySelect" class="setting-compact-select">
+                        <option value="easy" selected>Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                        <option value="expert">Expert</option>
+                        <option value="master">Master</option>
+                        <option value="grandmaster">Grandmaster</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- CATEGORY 2: EDITOR & DISPLAY -->
+            <div class="settings-group">
+                <div class="settings-group-header">🖥️ EDITOR &amp; DISPLAY</div>
+
+                <div class="setting-row-card">
+                    <div class="setting-row-info">
+                        <label for="codeFontSizeSelect">Code Font Size</label>
+                        <span>Scale prompt text readability during runs</span>
+                    </div>
+                    <select id="codeFontSizeSelect" class="setting-compact-select" onchange="applyEditorFontSize(this.value)">
+                        <option value="14px">Compact (14px)</option>
+                        <option value="16px" selected>Standard (16px)</option>
+                        <option value="19px">Large (19px)</option>
+                    </select>
+                </div>
+
+                <div class="setting-row-card">
+                    <div class="setting-row-info">
+                        <label for="toggleLiveWpm">Live WPM &amp; Combo Counter</label>
+                        <span>Show real-time speed and streak stats while typing</span>
+                    </div>
+                    <label class="play-switch">
+                        <input type="checkbox" id="toggleLiveWpm" checked>
+                        <span class="play-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- CATEGORY 3: AUDIO & FEEDBACK -->
+            <div class="settings-group">
+                <div class="settings-group-header">🔊 AUDIO &amp; FEEDBACK</div>
+
+                <div class="setting-row-card">
+                    <div class="setting-row-info">
+                        <label for="toggleKeySound">Keystroke Sound Effects</label>
+                        <span>Play crisp mechanical clicks on valid keypresses</span>
+                    </div>
+                    <label class="play-switch">
+                        <input type="checkbox" id="toggleKeySound" checked>
+                        <span class="play-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-row-card">
+                    <div class="setting-row-info">
+                        <label for="toggleErrorAlert">Error Mistake Highlight</label>
+                        <span>Flash red indicator when typing an incorrect character</span>
+                    </div>
+                    <label class="play-switch">
+                        <input type="checkbox" id="toggleErrorAlert" checked>
+                        <span class="play-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- CATEGORY 4: APP INFO (PLAY STORE ABOUT STYLE) -->
+            <div class="settings-group">
+                <div class="settings-group-header">ℹ️ APP DETAILS</div>
+                <div class="app-meta-grid">
+                    <div class="app-meta-item">
+                        <span>Version</span>
+                        <strong>2.6.0</strong>
+                    </div>
+                    <div class="app-meta-item">
+                        <span>Developer</span>
+                        <strong>AL'S GAME</strong>
+                    </div>
+                    <div class="app-meta-item">
+                        <span>Category</span>
+                        <strong>Coding Arcade</strong>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <p id="settingsSavedToast" class="settings-toast" style="display:none;">✓ Preferences saved!</p>
+
+        <div class="screen-footer-actions">
+            <button class="btn-install-primary" onclick="saveSettings()">SAVE SETTINGS</button>
+            <button class="btn-outline" onclick="backToMenu()">BACK TO MENU</button>
+        </div>
+
+    </section>
+
+    <!-- PLAY STORE REVIEWS & FEEDBACK SCREEN -->
+    <section id="reviewsScreen" class="screen" style="display:none">
+
+        <h2>⭐ PLAYER REVIEWS</h2>
+        <p class="subtitle">Rate Type The Code and share ideas for future updates!</p>
+
+        <div class="review-summary-card">
+            <div class="review-score-left">
+                <strong id="avgRatingDisplay">5.0</strong>
+                <span id="avgStarsDisplay" class="review-stars-lg">★★★★★</span>
+                <small id="totalReviewsLabel">0 reviews</small>
+            </div>
+            <div class="review-summary-right">
+                <p class="review-prompt-title">How good is the game?</p>
+                <p class="review-prompt-sub">Tell AL'S GAME what works great and what to update next.</p>
+            </div>
+        </div>
+
+        <div class="review-form-box">
+            <label for="reviewAuthorInput">YOUR NAME</label>
+            <input
+                id="reviewAuthorInput"
+                maxlength="20"
+                placeholder="Enter your name (optional)"
+                autocomplete="off"
+            >
+
+            <label for="reviewRatingSelect">RATING</label>
+            <select id="reviewRatingSelect">
+                <option value="5" selected>★★★★★ (5/5 - Awesome!)</option>
+                <option value="4">★★★★☆ (4/5 - Pretty Good)</option>
+                <option value="3">★★★☆☆ (3/5 - Okay)</option>
+                <option value="2">★★☆☆☆ (2/5 - Needs Work)</option>
+                <option value="1">★☆☆☆☆ (1/5 - Rough)</option>
+            </select>
+
+            <label for="reviewFocusSelect">WHAT SHOULD WE UPDATE NEXT?</label>
+            <select id="reviewFocusSelect">
+                <option value="More Code Snippets & Languages" selected>More Code Snippets &amp; Languages</option>
+                <option value="Hardcore Mode & Challenges">Hardcore Mode &amp; Challenges</option>
+                <option value="Shop Items & Power-Ups">Shop Items &amp; Power-Ups</option>
+                <option value="UI, Sound & Animations">UI, Sound &amp; Animations</option>
+                <option value="Achievements & Rewards">Achievements &amp; Rewards</option>
+            </select>
+
+            <label for="reviewCommentInput">YOUR REVIEW &amp; UPDATE IDEAS</label>
+            <textarea
+                id="reviewCommentInput"
+                class="review-textarea"
+                maxlength="240"
+                placeholder="Share what you like about the game and what features or updates you want next..."
+            ></textarea>
+
+            <button type="button" class="btn-install-primary" onclick="submitPlayerReview()">
+                SEND REVIEW
+            </button>
+
+            <p id="reviewMessage" class="review-message"></p>
+        </div>
+
+        <div class="reviews-list-box">
+            <h3>💬 COMMUNITY FEEDBACK</h3>
+            <div id="reviewsList" class="reviews-list"></div>
+        </div>
+
+        <button class="btn-outline" onclick="backToMenu()">BACK TO MENU</button>
+
+    </section>
+
+    <!-- RESULTS -->
+    <section id="resultScreen" class="screen" style="display:none">
+
+        <h2>🏆 GAME FINISHED!</h2>
+        <p class="subtitle">Here are your typing results</p>
+
+        <div class="player-identity-row result-identity-row">
+            <div id="resultInlineAvatarWrap" class="avatar-circle border-none">
+                <img id="resultInlinePfpImg" src="pfp.jpg" alt="Player Avatar">
+            </div>
+            <span id="resultInlinePlayerName" class="player-name-inline">PLAYER</span>
+        </div>
+
+        <p id="resultPlayer" class="result-player"></p>
+
+        <div id="newRecordMessage" class="new-record" style="display:none">
+            ⭐ NEW PERSONAL BEST! ⭐
+        </div>
+
+        <div class="result-stats">
+            <div>
+                <h3>WORDS PER MINUTE</h3>
+                <p id="finalWpm">0</p>
+            </div>
+
+            <div>
+                <h3>ACCURACY</h3>
+                <p id="finalAccuracy">0%</p>
+            </div>
+
+            <div id="finalErrorsBox">
+                <h3>TOTAL ERRORS</h3>
+                <p id="finalErrors">0</p>
+            </div>
+
+            <div>
+                <h3>CHARACTERS</h3>
+                <p id="finalCharacters">0</p>
+            </div>
+
+            <div>
+                <h3>⭐ TOTAL POINTS</h3>
+                <p id="finalPoints">0</p>
+            </div>
+
+            <div class="coin-earned-box">
+                <h3>🪙 PY COIN EARNED</h3>
+                <p id="finalCoinsEarned">+0</p>
+                <span id="finalTotalCoins" class="total-coins-sub">Total: 0 🪙</span>
+            </div>
+
+            <div>
+                <h3>TIME LIMIT</h3>
+                <p id="finalDuration">60 SEC</p>
+            </div>
+        </div>
+
+        <div class="screen-footer-actions">
+            <button class="btn-install-primary" onclick="playAgain()">NEXT PLAYER / PLAY AGAIN</button>
+            <button onclick="showShop()">🛒 VISIT SHOP</button>
+            <button class="btn-outline" onclick="backToMenu()">MAIN MENU</button>
+        </div>
+
+    </section>
+
+    <!-- LEARN MORE -->
+    <section id="linksScreen" class="screen" style="display:none">
+
+        <h2>📚 LEARN MORE</h2>
+        <p class="subtitle">Practice your programming skills!</p>
+
+        <div class="external-links">
+            <a href="https://www.python.org/" target="_blank" rel="noopener">
+                <span>🐍 Python Official Website</span>
+                <span>↗</span>
+            </a>
+
+            <a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">
+                <span>📖 Python Documentation</span>
+                <span>↗</span>
+            </a>
+
+            <a href="https://www.w3schools.com/python/" target="_blank" rel="noopener">
+                <span>💻 W3Schools Python Tutorial</span>
+                <span>↗</span>
+            </a>
+
+            <a href="https://www.programiz.com/python-programming" target="_blank" rel="noopener">
+                <span>🚀 Programiz Python</span>
+                <span>↗</span>
+            </a>
+        </div>
+
+        <button class="btn-outline" onclick="backToMenu()">BACK TO MENU</button>
+
+    </section>
+
+    <footer>TYPE THE CODE | AL'S GAME</footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
